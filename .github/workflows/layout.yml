@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Fails if lean-toolchain, the lakefile or lake-manifest.json is missing or inconsistent, or if any
+# .lean file lacks the Copyright (c) <year> Benjamin Stanley Frohman / Apache 2.0 / Authors header.
+name: Layout and headers
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: lean-toolchain, lakefile and lake-manifest.json present and consistent
+        run: python3 scripts/lean_ci.py layout
+  header:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every .lean file has the Benjamin Stanley Frohman / Apache 2.0 header
+        run: python3 scripts/lean_ci.py headers --loose
