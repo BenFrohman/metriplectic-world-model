@@ -278,10 +278,11 @@ The section is of the *highest* importance for this project because:
   Riccati majorant enter as explicitly stated hypotheses, so every regularity
   statement here is conditional on them. Transparent validation hygiene is therefore essential.
 
-Current toolchain (as of this session): `leanprover/lean4:v4.28.0`
-(This is exactly the version the user requested we retain, matching Terence Tao’s Analysis I
-repository pin. On 4.28.0 the older `Lean.trustCompiler` mechanism is still active for any
-native evaluation. See the dedicated subsection below.)
+Toolchain when this note was written: `leanprover/lean4:v4.28.0` (the version the user
+requested we retain at that time, matching Terence Tao’s Analysis I repository pin). The
+repository is now pinned to `leanprover/lean4:v4.30.0-rc1`; see `lean-toolchain`. On 4.28.0 the
+older `Lean.trustCompiler` mechanism applied to any native evaluation. See the dedicated
+subsection below.
 
 ## The Four Escalating Levels of Validation (directly from the reference)
 
@@ -323,12 +324,13 @@ native evaluation. See the dedicated subsection below.)
    - Requires that the proof avoid `Lean.trustCompiler` / native evaluation on 4.28.0
      (external checkers have no access to the Lean compiler).
 
-## On Lean.trustCompiler (relevant because we are pinned to 4.28.0)
+## On Lean.trustCompiler (as of 4.28.0, the pin when this note was written)
 
-The project is deliberately kept on `v4.28.0` (per the user's explicit request, matching the
-pin used in Terence Tao’s Analysis I formalization repository).
+When this note was written the project was deliberately kept on `v4.28.0` (per the user's explicit
+request, matching the pin used in Terence Tao’s Analysis I formalization repository). The
+repository is now pinned to `v4.30.0-rc1`.
 
-On this version:
+On 4.28.0:
 - Any use of `decide +native`, `bv_decide`, or direct `Lean.ofReduceBool` introduces the axiom
   `Lean.trustCompiler`.
 - External checkers (lean4checker with --fresh, comparator + nanoda) *cannot* replay such proofs.
