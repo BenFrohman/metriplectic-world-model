@@ -339,11 +339,12 @@ every finite [0, T] < T* to a global bound on [0, T*).
   are filled or cited. The independent-majorant construction (y(0) = 0, y' = C y² − κ'' y³)
   is ordinary mathematics and should be kernel-pure.
 
-## Native Evaluation Note (tied to the 4.28.0 pin)
+## Native Evaluation Note (written when the project was on the 4.28.0 pin)
 
-The project is kept on v4.28.0 per explicit user request. Any native evaluation used inside
-the classical black-box inequalities in this file will introduce `Lean.trustCompiler` (on
-this version). For the gold-standard path, those parts should eventually be replaced by
+This note was written when the project was kept on v4.28.0 per explicit user request. The
+repository is now pinned to `leanprover/lean4:v4.30.0-rc1` (see `lean-toolchain`). Any native
+evaluation used inside the classical black-box inequalities in this file will introduce a
+native-evaluation axiom (on 4.28.0 this was `Lean.trustCompiler`). For the gold-standard path, those parts should eventually be replaced by
 cited lemmas or small ForMathlib developments that do not rely on native computation.
 
 The core non-circular continuation logic itself (local smoothness on [0,T] → fresh C_abs(T)
