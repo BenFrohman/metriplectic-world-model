@@ -10,3 +10,7 @@ authors:
 license: "Apache-2.0"
 repository-code: "https://github.com/BenFrohman/metriplectic-world-model"
 doi: "10.5281/zenodo.23842297"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23851667
+    description: 'Zenodo current version v5 (work in progress) (2026-10-31): Work in progress: A Lean-verified conditional uniform ceiling for a cubic-tethered vorticity model'

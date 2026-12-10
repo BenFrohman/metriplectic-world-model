@@ -5,6 +5,17 @@
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.23842297](https://doi.org/10.5281/zenodo.23842297).
 
 
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run48288424684-f610af1d/](certificates/kernel-certificate-run48288424684-f610af1d/) holds the unmodified CI artifact from [run 48288424684](https://github.com/BenFrohman/metriplectic-world-model/actions/runs/48288424684) on commit `f610af1d` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (8309 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 765 theorems in 43 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 45 of 45 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 43937867300) are kept unchanged as history.
+
 ## Kernel certificate
 
 [certificates/CERTIFICATE.md](certificates/CERTIFICATE.md): commit `86a5afb`, `leanprover/lean4:v4.30.0-rc1`. `lake build` passes; the sorry/axiom scan finds 0 hits; **765 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`**; 45 of 45 modules replayed through the kernel, 0 failures ([CI run](https://github.com/BenFrohman/metriplectic-world-model/actions/runs/43937867300)).
