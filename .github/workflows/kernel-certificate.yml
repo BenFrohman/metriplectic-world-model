@@ -60,7 +60,7 @@ jobs:
           : > cert-out/lean4checker-stock.txt
           if [ -x "$PREFIX/bin/leanchecker" ]; then
             echo "checker: stock leanchecker shipped with $VER" | tee -a cert-out/lean4checker-stock.txt
-            check() { lake env leanchecker -v "$1"; }
+            check() { lake env leanchecker --fresh -v "$1"; }
           elif git ls-remote --exit-code --tags https://github.com/leanprover/lean4checker "refs/tags/$VER" >/dev/null; then
             rm -rf /tmp/lean4checker-stock
             git clone -q --depth 1 --branch "$VER" https://github.com/leanprover/lean4checker /tmp/lean4checker-stock
