@@ -12,9 +12,9 @@ import MetriplecticWorldModel.HelmholtzObstruction
 * `IsTestOrbit ω`: every coordinate is `C^∞` and `ω` has compact support. (Divergence-free is
   built into `CoadjointOrbit`.) `pointSpike` is excluded (`not_isTestOrbit_pointSpike`, **proved**).
 * `IsGateauxRepOn F ω hω δ`: the Gâteaux condition, tested only on variations `ε` in the class.
-* `StreamFunctionRepModGradOn ω hω` (named `Prop`, **open**): the uniqueness claim on the class.
+* `StreamFunctionRepModGradOn ω hω` (named `Prop`, **proved** in `KineticEnergyRep.lean`): the uniqueness claim on the class.
   It covers `C²` representatives only, modulo gradients of `C²` functions.
-* `CurlBiotSavartTest := CurlBiotSavartOn IsTestOrbit` (named `Prop`, **open**).
+* `CurlBiotSavartTest := CurlBiotSavartOn IsTestOrbit` (named `Prop`, **proved** in `BiotSavartNewton.lean`).
 * First Newton-potential building block: `integrableOn_ball_norm_rpow_neg` (**proved**).
   For `s < 3`, `x ↦ ‖x‖^(-s)` is integrable on every ball in `ℝ³`. This gives local integrability of
   the Newton kernel `1/(4π|x|)` (`s = 1`) and of the Biot–Savart kernel magnitude `|x|⁻²` (`s = 2`).
@@ -54,7 +54,7 @@ def IsGateauxRepOn (F : CoadjointOrbit → ℝ) (ω : CoadjointOrbit) (hω : IsT
         fun x => orbit_add_smul_div_free ω ε t (hω.1.differentiable) (hε.1.differentiable) x⟩)
       (∫ x, pairing (dF x) (ε.val x) ∂volume) 0
 
-/-- Named `Prop` (open): uniqueness modulo gradients on the restricted class. -/
+/-- Named `Prop` (proved in `KineticEnergyRep.lean`): uniqueness modulo gradients on the restricted class. -/
 def StreamFunctionRepModGradOn (ω : CoadjointOrbit) (hω : IsTestOrbit ω) : Prop :=
   ∃ ψ : T3 → EuclideanSpace ℝ (Fin 3),
     (∀ c, ContDiff ℝ 2 (fun y => ψ y c)) ∧
@@ -63,7 +63,7 @@ def StreamFunctionRepModGradOn (ω : CoadjointOrbit) (hω : IsTestOrbit ω) : Pr
     ∀ d, (∀ c, ContDiff ℝ 2 (fun y => d y c)) → IsGateauxRepOn KineticEnergyHamiltonian ω hω d →
       ∃ φ : T3 → ℝ, ContDiff ℝ 2 φ ∧ d = fun y => ψ y + grad φ y
 
-/-- Named `Prop` (open): `curl (BiotSavart ω) = ω` on the restricted class. -/
+/-- Named `Prop` (proved in `BiotSavartNewton.lean`): `curl (BiotSavart ω) = ω` on the restricted class. -/
 def CurlBiotSavartTest : Prop := CurlBiotSavartOn IsTestOrbit
 
 /-- Helicity Casimir on the class, conditional on `CurlBiotSavartTest`. -/
